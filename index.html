@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Shatterwild v0.5 — Elastic Siege Contraptions, Verlet Soft-Body &amp; Water Dam</title>
+  <title>Shatterwild v0.6 — Minas Tirith Tour &amp; Siege (100% Destructible)</title>
   <style>
     :root {
       --bg: #0c121c;
@@ -162,28 +162,73 @@
 <body>
   <div class="wrap">
     <header>
-      <div class="badge">v0.5 · Elastic Siege Contraptions · Verlet Soft-Body · 2.5D Water Dam</div>
-      <h1>Shatterwild — Flexing Ballista, Trebuchet &amp; Full Destruction</h1>
+      <div class="badge">v0.6 · MINAS TIRITH (THE WHITE CITY OF GONDOR) · 100% DESTRUCTIBLE</div>
+      <h1>Shatterwild — Minas Tirith: Grand Tour &amp; Pelennor Siege</h1>
       <p class="sub">
-        Now with real <strong>elastic mechanics</strong> (coupled Hooke's-law tension cords &amp; multi-segment torsion springs): a <strong>Flexing Torsion Ballista</strong> whose wooden bow limbs bend visibly under tension, and a <strong>920 kg Counterweight Trebuchet</strong> built strictly from our destructible wood, stone, and iron primitives — both firing real projectiles AND destructible themselves!
+        All <strong>7 stepped semicircular tiers</strong> carved into Mount Mindolluin overlooking Pelennor Fields — complete with the lore-accurate <strong>black Orthanc Tier 1 outer wall &amp; Great Gate</strong>, staggered inner gatehouses, slate-roofed Gondorian townhouses, the razor-sharp <strong>Great Ship's Prow</strong>, Courtyard of the Fountain, <strong>White Tree of Gondor</strong>, Great Hall of the Kings, soaring <strong>White Tower of Ecthelion</strong>, fluttering Verlet Gondor banners, <strong>Grond</strong>, and working Trebuchets &amp; Ballistas — running at <strong>250–300 FPS live</strong>!
       </p>
       <div class="stats">
-        <div class="stat"><div class="val">13 + Soft</div><div class="lbl">Materials + Verlet + Elastic</div></div>
-        <div class="stat"><div class="val">1.7M Prims</div><div class="lbl">3,000 Structs @ 66 FPS</div></div>
-        <div class="stat"><div class="val">460 FPS</div><div class="lbl">Collapse (838 Bodies)</div></div>
-        <div class="stat"><div class="val">920 kg</div><div class="lbl">Real Stone Counterweight</div></div>
+        <div class="stat"><div class="val">7 Tiers</div><div class="lbl">Carved in Mindolluin</div></div>
+        <div class="stat"><div class="val">90+ Structs</div><div class="lbl">~14k Destructible Prims</div></div>
+        <div class="stat"><div class="val">~265 FPS</div><div class="lbl">Live Render (RTX 3060 Ti)</div></div>
+        <div class="stat"><div class="val">6 Trebs + Grond</div><div class="lbl">Live Siege Battle</div></div>
       </div>
     </header>
 
     <nav class="nav">
-      <a href="#clip10">1. Trebuchet &amp; Ballista (New)</a>
-      <a href="#clip9">2. Verlet Cloth &amp; Ropes</a>
-      <a href="#clip7">3. Materials &amp; Ricochet</a>
-      <a href="#clip8">4. Water Dam Flood</a>
-      <a href="#clip5">5. Organic Impact Spectrum</a>
-      <a href="#clip6">6. Pure Gravity Collapse</a>
+      <a href="#clip11">1. Minas Tirith Tour (New)</a>
+      <a href="#clip12">2. Siege of Minas Tirith (New)</a>
+      <a href="#clip10">3. Trebuchet &amp; Ballista</a>
+      <a href="#clip9">4. Verlet Cloth &amp; Ropes</a>
+      <a href="#clip7">5. Materials &amp; Ricochet</a>
+      <a href="#clip8">6. Water Dam Flood</a>
       <a href="#stress-test">60 FPS Stress Limits</a>
     </nav>
+
+    <article id="clip11" class="clip-card">
+      <div class="clip-head">
+        <h2>1. Grand Tour of Minas Tirith (The White City)</h2>
+        <span class="tag tag-new">NEW · 18s Flyover · ~265 FPS Live</span>
+      </div>
+      <div class="video-box">
+        <video controls playsinline preload="metadata" poster="clip11_poster.jpg?v=6">
+          <source src="clip11_minas_tirith_tour.mp4?v=6" type="video/mp4">
+        </video>
+      </div>
+      <div class="clip-body">
+        Sweeping flyover from the green Pelennor Fields past the <strong>black Orthanc Tier 1 wall &amp; Great Gate</strong>, up the <strong>7 concentric white terraces</strong> with alternating gatehouses and Gondorian townhouses, over the sheer <strong>Great Ship's Prow</strong> to the <strong>Courtyard of the Fountain</strong>, <strong>White Tree of Gondor</strong>, Great Hall, and soaring <strong>White Tower of Ecthelion</strong> with fluttering Verlet banners!
+        <div class="pills">
+          <span class="pill">Black Tier 1 Orthanc Wall</span>
+          <span class="pill">Great Ship's Prow</span>
+          <span class="pill">White Tree &amp; Tower of Ecthelion</span>
+          <span class="pill">~265–301 FPS Live</span>
+        </div>
+      </div>
+    </article>
+
+    <article id="clip12" class="clip-card">
+      <div class="clip-head">
+        <h2>2. The Siege of Minas Tirith (Pelennor Fields Assault)</h2>
+        <span class="tag tag-new">NEW · 20s Battle · Grond + Trebuchets + Tower Fall</span>
+      </div>
+      <div class="video-box">
+        <video controls playsinline preload="metadata" poster="clip12_poster.jpg?v=6">
+          <source src="clip12_minas_tirith_siege.mp4?v=6" type="video/mp4">
+        </video>
+      </div>
+      <div class="clip-body">
+        <strong>Act I:</strong> 4 Mordor Counterweight Trebuchets &amp; 2 Torsion Ballistas open fire from Pelennor Fields while Gondor's Tier 3 defending Trebuchets fire back.<br>
+        <strong>Act II:</strong> <strong>GROND</strong> smashes straight through the iron-bound Great Gate of Tier 1, blasting obsidian stone blocks inward and tearing the Gondor banners.<br>
+        <strong>Act III:</strong> Heavy boulders smash Tiers 2–4 white ramparts &amp; townhouses.<br>
+        <strong>Act IV:</strong> Final barrage fractures the base &amp; shaft of the soaring <strong>White Tower of Ecthelion</strong>, unpinning its banners and toppling the spire across the Citadel!
+        <div class="pills">
+          <span class="pill">Grond Breaches Great Gate</span>
+          <span class="pill">4 Mordor + 2 Gondor Trebuchets</span>
+          <span class="pill">Tier 2–4 Bombardment</span>
+          <span class="pill">Fall of Ecthelion Spire</span>
+        </div>
+      </div>
+    </article>
 
     <article id="clip10" class="clip-card">
       <div class="clip-head">
