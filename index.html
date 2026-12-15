@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Shatterwild v0.2 — High-Res Destruction &amp; Smooth Bayer HLOD</title>
+  <title>Shatterwild v0.3 — Impact Spectrum, Pure Gravity &amp; 529 FPS Mega Town</title>
   <style>
     :root {
       --bg: #0c121c;
@@ -37,9 +37,9 @@
       font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: var(--accent);
-      background: rgba(94, 194, 255, 0.12);
-      border: 1px solid rgba(94, 194, 255, 0.28);
+      color: var(--green);
+      background: rgba(74, 222, 128, 0.12);
+      border: 1px solid rgba(74, 222, 128, 0.30);
       border-radius: 999px;
       padding: 4px 10px;
       margin-bottom: 10px;
@@ -48,7 +48,7 @@
     .sub { color: var(--muted); font-size: 14px; }
     .stats {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
       gap: 10px;
       margin-top: 16px;
     }
@@ -58,7 +58,7 @@
       border-radius: 12px;
       padding: 10px 12px;
     }
-    .stat .val { font-size: 18px; font-weight: 800; color: #fff; }
+    .stat .val { font-size: 19px; font-weight: 800; color: #fff; }
     .stat .lbl { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
     .nav {
       display: flex;
@@ -104,6 +104,10 @@
       border-radius: 999px;
       background: rgba(255,255,255,0.08);
       color: var(--accent);
+    }
+    .tag-new {
+      background: rgba(74, 222, 128, 0.16);
+      color: var(--green);
     }
     .video-box {
       position: relative;
@@ -158,117 +162,131 @@
 <body>
   <div class="wrap">
     <header>
-      <div class="badge">v0.2 · 3.3× Finer Primitives · Seamless Bayer HLOD</div>
-      <h1>Shatterwild — High-Res Destruction &amp; Smooth LOD</h1>
+      <div class="badge">v0.3 · Full Impact Spectrum · Real Live GPU/CPU HUD</div>
+      <h1>Shatterwild — From Light Chipping to 58k-Primitive Scale</h1>
       <p class="sub">
-        Updated with <strong>3.3× smaller primitives</strong> (fine running-bond stone masonry, slender timber framing, narrow segmented floorboards, overlapping terracotta tiles) and <strong>silhouette-matched architectural HLODs</strong> with continuous <strong>complementary 4×4 Bayer screen-door crossfading</strong> across a 50-meter transition band.
+        Measured <strong>live &amp; unlocked</strong> (no Movie Maker overhead) on RTX 3060 Ti at 1600×900 Forward+, plus updated HUD showing real GPU/CPU render times instead of the Movie Maker disk-capture rate.
       </p>
       <div class="stats">
-        <div class="stat"><div class="val">58,345</div><div class="lbl">Mega Town Primitives</div></div>
-        <div class="stat"><div class="val">0.47–0.74 ms</div><div class="lbl">Avg CPU Frame Time</div></div>
-        <div class="stat"><div class="val">2.18–3.44 ms</div><div class="lbl">Avg GPU (RTX 3060 Ti)</div></div>
-        <div class="stat"><div class="val">240+ FPS</div><div class="lbl">Live Render Perf</div></div>
+        <div class="stat"><div class="val">772 FPS</div><div class="lbl">Village Live (14k Prims)</div></div>
+        <div class="stat"><div class="val">460 FPS</div><div class="lbl">Collapse (838 Jolt Bodies)</div></div>
+        <div class="stat"><div class="val">529 FPS</div><div class="lbl">Mega Town (58.7k Prims)</div></div>
+        <div class="stat"><div class="val">1.3–2.2 ms</div><div class="lbl">Live Frame Time</div></div>
       </div>
-      <p class="sub" style="margin-top: 10px; font-size: 12px;">
-        <strong>Note on HUD FPS in clips:</strong> Godot's Movie Maker writes uncompressed 60fps frames to disk, so the in-HUD counter shows disk capture rate (~18–19 FPS). Actual measured Godot profiler render times on RTX 3060 Ti during these exact high-res clips were <strong>0.47–0.74 ms CPU</strong> and <strong>2.18–3.44 ms GPU</strong> (well over 240 FPS live at 1600×900).
-      </p>
     </header>
 
     <nav class="nav">
-      <a href="#clip1">1. High-Res Watchtower</a>
-      <a href="#clip2">2. Fine Stone Arch Bridge</a>
-      <a href="#clip3">3. Cottage Skeleton &amp; Crater</a>
-      <a href="#clip4">4. Smooth Bayer HLOD (58k)</a>
+      <a href="#clip5">1. Escalating Impact (New)</a>
+      <a href="#clip6">2. Pure Gravity Collapse (New)</a>
+      <a href="#clip1">3. Full Demolition</a>
+      <a href="#clip3">4. Terrain Cratering</a>
+      <a href="#clip4">5. 58.7k Mega Town LOD</a>
     </nav>
 
-    <article id="clip1" class="clip-card">
+    <article id="clip5" class="clip-card">
       <div class="clip-head">
-        <h2>1. High-Res Watchtower Collapse (~1,150 Primitives)</h2>
-        <span class="tag">545 Active Jolt Bodies · 52 Shatters</span>
+        <h2>1. Escalating Impact Levels (No Explosions)</h2>
+        <span class="tag tag-new">NEW · Light → Breach → Siege</span>
       </div>
       <div class="video-box">
-        <video controls playsinline preload="metadata" poster="clip1_poster.jpg?v=2">
-          <source src="clip1_watchtower.mp4?v=2" type="video/mp4">
+        <video controls playsinline preload="metadata" poster="clip5_poster.jpg?v=3">
+          <source src="clip5_impact_levels.mp4?v=3" type="video/mp4">
         </video>
       </div>
       <div class="clip-body">
-        22 courses of fine interlocking stone bricks, slender doorway/window lintels, narrow segmented floorboards, and 8 courses of small terracotta roof tiles. Watch hundreds of fine bricks &amp; shingles spray out, compound chunks re-shatter on impact, and the timber lookout frame hold until its base gives out.
+        <strong>Level 1 (Light Chipping):</strong> Sling stones chip visible cracks into stone bricks and pop individual loose terracotta tiles &amp; wall planks without shaking the cottage.<br>
+        <strong>Level 2 (Localized Wall Breach):</strong> Medium kinetic strikes punch jagged holes straight through the stone Watchtower walls while the upper floors and tiled roof stay rock-solid.<br>
+        <strong>Level 3 (Heavy Directional Siege):</strong> Kinetic cannonballs punch deep through stone &amp; upper timber lookout posts with directional momentum (still zero explosive blast).
         <div class="pills">
-          <span class="pill">0.68 ms CPU / 3.44 ms GPU</span>
-          <span class="pill">22-Course Fine Masonry</span>
+          <span class="pill">Localized Brick Cracking</span>
+          <span class="pill">Clean Jagged Wall Breaches</span>
+          <span class="pill">Directional Momentum</span>
+        </div>
+      </div>
+    </article>
+
+    <article id="clip6" class="clip-card">
+      <div class="clip-head">
+        <h2>2. Pure Gravity Collapses (Zero Explosions)</h2>
+        <span class="tag tag-new">NEW · Surgical Support Sabotage</span>
+      </div>
+      <div class="video-box">
+        <video controls playsinline preload="metadata" poster="clip6_poster.jpg?v=3">
+          <source src="clip6_gravity_collapse.mp4?v=3" type="video/mp4">
+        </video>
+      </div>
+      <div class="clip-body">
+        Zero bombs, zero blast waves — strictly low-impulse load-bearing breaks. First, snapping the <strong>Timber Barn's support posts</strong> causes the plank wall and pitched roof to slide downward under pure gravity. Next, undercutting the <strong>Stone Arch Bridge's keystone &amp; left pier</strong> folds half the arch and wooden deck straight into the gap while the intact right half stays standing!
+        <div class="pills">
+          <span class="pill">Zero Blast Wave</span>
+          <span class="pill">Cantilever Arch Fold</span>
+          <span class="pill">Snapped Timber Posts</span>
+        </div>
+      </div>
+    </article>
+
+    <article id="clip1" class="clip-card">
+      <div class="clip-head">
+        <h2>3. Level 4 — Full Explosive Demolition (Watchtower)</h2>
+        <span class="tag">838 Active Bodies · 460 FPS Live</span>
+      </div>
+      <div class="video-box">
+        <video controls playsinline preload="metadata" poster="clip1_poster.jpg?v=3">
+          <source src="clip1_watchtower.mp4?v=3" type="video/mp4">
+        </video>
+      </div>
+      <div class="clip-body">
+        For full contrast at the top of the impact ladder: cannonballs + Rune Bombs trigger a catastrophic 1,150-primitive collapse with compound brick clustering, secondary impact shatters, snapped floor joists, and settled rubble auto-freezing back to static.
+        <div class="pills">
+          <span class="pill">Compound Brick Clusters</span>
           <span class="pill">Secondary Impact Shatter</span>
           <span class="pill">Auto-Freeze Settled Rubble</span>
         </div>
       </div>
     </article>
 
-    <article id="clip2" class="clip-card">
-      <div class="clip-head">
-        <h2>2. Fine Stone Arch Bridge &amp; Multi-Segment Tree</h2>
-        <span class="tag">15-Voussoir Arch · 307 Active Bodies</span>
-      </div>
-      <div class="video-box">
-        <video controls playsinline preload="metadata" poster="clip2_poster.jpg?v=2">
-          <source src="clip2_bridge_arch.mp4?v=2" type="video/mp4">
-        </video>
-      </div>
-      <div class="clip-body">
-        Multi-course fine masonry piers, 4 ribs of 15 angled stone voussoirs, individual wooden roadway planks, and a 44-piece stylized tree whose slender segmented trunk snaps and bursts its layered foliage clusters.
-        <div class="pills">
-          <span class="pill">0.47 ms CPU / 2.18 ms GPU</span>
-          <span class="pill">Cantilever Span Failure</span>
-          <span class="pill">Fine Deck Planks</span>
-        </div>
-      </div>
-    </article>
-
     <article id="clip3" class="clip-card">
       <div class="clip-head">
-        <h2>3. Cottage Timber Skeleton &amp; Terrain Cratering</h2>
-        <span class="tag">Stripped to Frame · Independent Terrain</span>
+        <h2>4. Independent Terrain Cratering &amp; Timber Skeleton</h2>
+        <span class="tag">Toggleable Subsystem [T]</span>
       </div>
       <div class="video-box">
-        <video controls playsinline preload="metadata" poster="clip3_poster.jpg?v=2">
-          <source src="clip3_terrain_crater.mp4?v=2" type="video/mp4">
+        <video controls playsinline preload="metadata" poster="clip3_poster.jpg?v=3">
+          <source src="clip3_terrain_crater.mp4?v=3" type="video/mp4">
         </video>
       </div>
       <div class="clip-body">
-        Because wall siding is now built from small segmented planks around true load-bearing timber posts, blasts strip the siding and stone plinth away cleanly—leaving the <strong>slender wooden skeleton and roof rafters</strong> standing precariously over the scorched terrain crater until undermined.
+        Blasts carve smooth scorched craters into the chunked meadow and rebuild the <code>HeightMapShape3D</code> collider in real time, stripping the cottage siding away to expose its load-bearing timber skeleton over the pit. Can be toggled completely ON/OFF independently with <code>T</code>.
         <div class="pills">
-          <span class="pill">0.74 ms CPU / 3.39 ms GPU</span>
-          <span class="pill">True Post-and-Beam Frame</span>
-          <span class="pill">Toggleable Terrain Craters [T]</span>
+          <span class="pill">Real-Time HeightMap Updates</span>
+          <span class="pill">Foundation Undermining</span>
+          <span class="pill">100% Independent Toggle</span>
         </div>
       </div>
     </article>
 
     <article id="clip4" class="clip-card">
       <div class="clip-head">
-        <h2>4. Mega Town Smooth Bayer HLOD Swoop</h2>
-        <span class="tag">122 Structures · 58,345 Primitives</span>
+        <h2>5. Mega Town Smooth Bayer HLOD Swoop</h2>
+        <span class="tag">122 Structures · 58,706 Primitives · 529 FPS Live</span>
       </div>
       <div class="video-box">
-        <video controls playsinline preload="metadata" poster="clip4_poster.jpg?v=2">
-          <source src="clip4_megatown_lod.mp4?v=2" type="video/mp4">
+        <video controls playsinline preload="metadata" poster="clip4_poster.jpg?v=3">
+          <source src="clip4_megatown_lod.mp4?v=3" type="video/mp4">
         </video>
       </div>
       <div class="clip-body">
-        <strong>First 5 seconds (natural colors):</strong> Watch distant watchtowers, cottages, arch bridges, and trees seamlessly dissolve from 1-draw-call architectural HLOD silhouettes into full 1,150-brick structures across a 50m Bayer crossfade band with <strong>zero popping</strong>. <strong>Last 5 seconds:</strong> LOD Debug Colors flip ON to reveal the live Near / Mid / Far rings underneath while bombs rain down!
+        <strong>First 5 seconds (natural colors):</strong> 122 buildings (~58.7k primitives) smoothly crossfade from 1-draw-call architectural HLOD silhouettes into full high-res MultiMeshes across a 50m Bayer dither band with zero popping. <strong>Last 5 seconds:</strong> LOD Debug Colors flip ON to reveal live Near / Mid / Far rings underneath!
         <div class="lod-legend">
           <span><span class="dot" style="background: var(--green);"></span>Tier 0 Near: Full MultiMesh + Lazy Per-Brick Colliders</span>
           <span><span class="dot" style="background: var(--amber);"></span>Tier 1 Mid: MultiMesh + Single Box Collider</span>
           <span><span class="dot" style="background: var(--accent);"></span>Tier 2 Far: 1-Draw-Call Silhouette HLOD, Zero Physics</span>
         </div>
-        <div class="pills">
-          <span class="pill">0.69 ms CPU / 3.33 ms GPU</span>
-          <span class="pill">Complementary 4×4 Bayer Crossfade</span>
-          <span class="pill">53% Primitives Culled at Distance</span>
-        </div>
       </div>
     </article>
 
     <footer>
-      Captured directly on RTX 3060 Ti via Godot 4.7 Movie Maker · Read-only public showcase
+      Live unlocked benchmarks measured on NVIDIA RTX 3060 Ti (1600×900 Forward+, Godot 4.7.2 + C# + Jolt) · Read-only public showcase
     </footer>
   </div>
 </body>
