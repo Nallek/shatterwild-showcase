@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shatterwild — Before & After Art Pass (v0.9.5)</title>
+  <style>
+    :root {
+      --bg: #0f1318;
+      --card: #181e26;
+      --text: #eef2f6;
+      --muted: #9aa7b8;
+      --accent: #e89b3c;
+      --border: #283240;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 20px 16px 64px;
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; }
+    header { margin-bottom: 28px; }
+    header a { color: var(--accent); text-decoration: none; font-size: 0.9rem; }
+    h1 { font-size: clamp(1.5rem, 4vw, 2.2rem); margin: 8px 0 6px; letter-spacing: -0.02em; }
+    p.sub { color: var(--muted); font-size: 0.95rem; max-width: 760px; }
+    .grid { display: flex; flex-direction: column; gap: 28px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+    }
+    .card-head {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+    }
+    .card-head h2 { font-size: 1.1rem; }
+    .card-head span { color: var(--muted); font-size: 0.86rem; }
+    .ba-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      user-select: none;
+      touch-action: pan-y;
+      cursor: ew-resize;
+      background: #000;
+    }
+    .ba-stage img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+    }
+    .ba-after-wrap {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      clip-path: inset(0 0 0 50%);
+    }
+    .ba-line {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 3px;
+      background: #fff;
+      box-shadow: 0 0 10px rgba(0,0,0,0.8);
+      transform: translateX(-50%);
+      pointer-events: none;
+    }
+    .ba-handle {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(15, 19, 24, 0.86);
+      border: 2px solid #fff;
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 14px;
+      font-weight: 700;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.55);
+    }
+    .pill {
+      position: absolute;
+      top: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      pointer-events: none;
+      backdrop-filter: blur(6px);
+    }
+    .pill.before { left: 12px; background: rgba(15, 19, 24, 0.78); color: #d8dee9; border: 1px solid rgba(255,255,255,0.2); }
+    .pill.after { right: 12px; background: rgba(30, 107, 52, 0.88); color: #fff; border: 1px solid rgba(255,255,255,0.25); }
+    .card-notes {
+      padding: 12px 18px 16px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a href="./">&larr; Back to Shatterwild Showcase</a>
+      <h1>Shatterwild — Before &amp; After Art Pass (v0.9.5)</h1>
+      <p class="sub">Drag the divider left or right on any shot to compare original footage vs. the post-critique BotW / Tiny Glade / Studio Ghibli visual overhaul (AgX, SSAO, 16k wind-swept grass, cel fire &amp; firelights, sculpted trees, matte materials, and smooth alpine Mount Mindolluin).</p>
+    </header>
+
+    <div class="grid" id="gallery"></div>
+  </div>
+
+  <script>
+    const shots = [
+      {
+        id: "01_village",
+        title: "1. Village Overview, Meadow & Sky",
+        tag: "Original → v0.9.5",
+        notes: "AgX tonemapping + real-time SSAO contact shadows, 16,000 clumped root-matched 3D grass tufts & wildflowers, crisp curved dirt road, sculpted oak canopies with roots/boughs, matte terracotta tiles, and seamless Ghibli clouds."
+      },
+      {
+        id: "02_fire",
+        title: "2. Fire, Charring & Dynamic Firelight",
+        tag: "Pre-Video Pass → v0.9.5",
+        notes: "Eliminated white giraffe-print Voronoi cracks & white-clipped flames. Now features soot-black wood, grain-aligned molten orange charcoal embers, 3-band crimson/orange/gold flames, orange-underlit smoke, and flickering dynamic OmniLight3D glow on the road & eaves."
+      },
+      {
+        id: "03_siege",
+        title: "3. Siege Contraptions & Golden-Hour Shadows",
+        tag: "Original → v0.9.5",
+        notes: "Replaced smooth shiny boulder with a rough-hewn matte quarried limestone boulder, added chassis recoil & wheel dust, golden afternoon cross-shadows across the curved road, and lush grass hugging both shoulders."
+      },
+      {
+        id: "04_materials",
+        title: "4. Materials Trio (Adobe, Woven Linen & Wrought Iron)",
+        tag: "Original → v0.9.5",
+        notes: "Killed chrome/plastic specular flashes on market awnings (matte unbleached linen & indigo), softened hand-plastered adobe stucco, and lightened the Iron Forge to brushed wrought-iron gunmetal with warm leaded windows."
+      },
+      {
+        id: "05_dam",
+        title: "5. Pressurized Stone Dam & Turquoise Reservoir",
+        tag: "Original → v0.9.5",
+        notes: "Unified turquoise-emerald water palette with animated caustics, shoreline foam lace, foaming breach spray bursts, glossy wet dark-earth margins, and lush surrounding meadow grass."
+      },
+      {
+        id: "06_minas",
+        title: "6. 1:1 Minas Tirith & Mount Mindolluin",
+        tag: "Original → v0.9.5",
+        notes: "Replaced noisy/smooth background peaks with smooth-crested snow-capped alpine ridges and flanking foothills, scattered 36 Pelennor tree groves & farmsteads, and warmed Minas Tirith masonry to sunlit travertine under AgX with deeper distant tier contrast."
+      }
+    ];
+
+    const gallery = document.getElementById("gallery");
+    shots.forEach((s) => {
+      const card = document.createElement("article");
+      card.className = "card";
+      card.innerHTML = `
+        <div class="card-head">
+          <h2>${s.title}</h2>
+          <span>${s.tag}</span>
+        </div>
+        <div class="ba-stage">
+          <img src="art-pass/${s.id}_before.jpg" alt="${s.title} Before" loading="lazy" />
+          <div class="ba-after-wrap">
+            <img src="art-pass/${s.id}_after.jpg" alt="${s.title} After" loading="lazy" />
+          </div>
+          <div class="pill before">BEFORE</div>
+          <div class="pill after">AFTER v0.9.5</div>
+          <div class="ba-line"></div>
+          <div class="ba-handle">&#x2194;</div>
+        </div>
+        <div class="card-notes">${s.notes}</div>
+      `;
+      const stage = card.querySelector(".ba-stage");
+      const afterWrap = card.querySelector(".ba-after-wrap");
+      const line = card.querySelector(".ba-line");
+      const handle = card.querySelector(".ba-handle");
+
+      const setPos = (clientX) => {
+        const r = stage.getBoundingClientRect();
+        const pct = Math.max(0, Math.min(100, ((clientX - r.left) / r.width) * 100));
+        afterWrap.style.clipPath = `inset(0 0 0 ${pct}%)`;
+        line.style.left = `${pct}%`;
+        handle.style.left = `${pct}%`;
+      };
+
+      let dragging = false;
+      stage.addEventListener("pointerdown", (e) => {
+        dragging = true;
+        stage.setPointerCapture(e.pointerId);
+        setPos(e.clientX);
+      });
+      stage.addEventListener("pointermove", (e) => {
+        if (dragging) setPos(e.clientX);
+      });
+      stage.addEventListener("pointerup", () => { dragging = false; });
+      stage.addEventListener("pointercancel", () => { dragging = false; });
+      gallery.appendChild(card);
+    });
+  </script>
+</body>
+</html>
