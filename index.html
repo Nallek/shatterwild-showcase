@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Shatterwild v0.3 — Impact Spectrum, Pure Gravity &amp; 529 FPS Mega Town</title>
+  <title>Shatterwild v0.4 — Organic Materials, Ricochet/Embed &amp; Live Water Dam</title>
   <style>
     :root {
       --bg: #0c121c;
@@ -162,27 +162,93 @@
 <body>
   <div class="wrap">
     <header>
-      <div class="badge">v0.3 · Full Impact Spectrum · Real Live GPU/CPU HUD</div>
-      <h1>Shatterwild — From Light Chipping to 58k-Primitive Scale</h1>
+      <div class="badge">v0.4 · Non-Lego Meshes · Coupled Verlet Soft-Body · 2.5D Water Dam</div>
+      <h1>Shatterwild — Organic Materials, Verlet Cloth/Ropes &amp; Water Dam</h1>
       <p class="sub">
-        Measured <strong>live &amp; unlocked</strong> (no Movie Maker overhead) on RTX 3060 Ti at 1600×900 Forward+, plus updated HUD showing real GPU/CPU render times instead of the Movie Maker disk-capture rate.
+        Replaced boxy Lego blocks with <strong>chamfered stones, curved terracotta barrel tiles, steel I-beams, cylindrical logs, sculpted adobe stucco</strong> — plus a <strong>coupled Verlet Soft-Body cloth &amp; rope layer</strong> pinned directly to rigid blocks, material-aware <strong>ricochet/embed/shatter impacts</strong>, and a live <strong>2.5D shallow-water reservoir dam</strong>.
       </p>
       <div class="stats">
-        <div class="stat"><div class="val">772 FPS</div><div class="lbl">Village Live (14k Prims)</div></div>
-        <div class="stat"><div class="val">460 FPS</div><div class="lbl">Collapse (838 Jolt Bodies)</div></div>
-        <div class="stat"><div class="val">529 FPS</div><div class="lbl">Mega Town (58.7k Prims)</div></div>
-        <div class="stat"><div class="val">1.3–2.2 ms</div><div class="lbl">Live Frame Time</div></div>
+        <div class="stat"><div class="val">13 + Verlet</div><div class="lbl">Rigid + Soft Materials</div></div>
+        <div class="stat"><div class="val">1.7M Prims</div><div class="lbl">3,000 Structs @ 66 FPS</div></div>
+        <div class="stat"><div class="val">460 FPS</div><div class="lbl">Collapse (838 Bodies)</div></div>
+        <div class="stat"><div class="val">404 FPS</div><div class="lbl">Live Water Dam Breach</div></div>
       </div>
     </header>
 
     <nav class="nav">
+      <a href="#clip9">1. Verlet Cloth &amp; Ropes (New)</a>
+      <a href="#clip7">2. Materials &amp; Ricochet (New)</a>
+      <a href="#clip8">3. Water Dam Flood (New)</a>
+      <a href="#clip5">4. Organic Impact Spectrum</a>
+      <a href="#clip6">5. Pure Gravity Collapse</a>
       <a href="#stress-test">60 FPS Stress Limits</a>
-      <a href="#clip5">1. Escalating Impact</a>
-      <a href="#clip6">2. Pure Gravity Collapse</a>
-      <a href="#clip1">3. Full Demolition</a>
-      <a href="#clip3">4. Terrain Cratering</a>
-      <a href="#clip4">5. 58.7k Mega Town LOD</a>
+      <a href="#clip4">6. 58.7k Mega Town LOD</a>
     </nav>
+
+    <article id="clip9" class="clip-card">
+      <div class="clip-head">
+        <h2>1. Coupled Soft-Body Verlet Cloth &amp; Suspension Ropes</h2>
+        <span class="tag tag-new">NEW · Rigid ↔ Soft Coupling</span>
+      </div>
+      <div class="video-box">
+        <video controls playsinline preload="metadata" poster="clip9_poster.jpg?v=4">
+          <source src="clip9_verlet_softbody.mp4?v=4" type="video/mp4">
+        </video>
+      </div>
+      <div class="clip-body">
+        A dedicated <strong>Verlet soft-body layer</strong> pinned directly onto rigid <code>StructuralGraph</code> stone &amp; timber primitives:
+        projectiles <strong>rip real jagged tears</strong> through fluttering royal banners and <strong>snap hanging suspension ropes</strong> mid-air; snapping the wooden market poles automatically unpins the cloth canopy so it <strong>crumples &amp; drapes over the rubble</strong>; and breaching the tower battlements drops both the attached banner and suspension cable!
+        <div class="pills">
+          <span class="pill">Tearable Verlet Cloth Grids</span>
+          <span class="pill">Snappable Suspension Ropes</span>
+          <span class="pill">Auto-Unpin on Rigid Break</span>
+          <span class="pill">Terrain &amp; Crater Draping</span>
+        </div>
+      </div>
+    </article>
+
+    <article id="clip7" class="clip-card">
+      <div class="clip-head">
+        <h2>1. Non-Lego Materials &amp; Material-Aware Impacts</h2>
+        <span class="tag tag-new">NEW · Ricochet · Embed · Shatter · Adobe</span>
+      </div>
+      <div class="video-box">
+        <video controls playsinline preload="metadata" poster="clip7_poster.jpg?v=4">
+          <source src="clip7_materials_nonlego.mp4?v=4" type="video/mp4">
+        </video>
+      </div>
+      <div class="clip-body">
+        <strong>Steel I-Beam &amp; Glass Forge:</strong> Grazing sling stones <strong>ricochet off iron armor with sparks</strong>, brittle stone boulders <strong>shatter themselves on steel</strong>, and cyan glass clerestory panes burst into shard clouds!<br>
+        <strong>Soft Market Stall &amp; Hay:</strong> Soft hay bales <strong>catch &amp; embed projectiles</strong>; wind-swaying draped canvas tarps and thatch tear and drift down gently.<br>
+        <strong>Adobe Mud House:</strong> Continuous hand-plastered stucco walls crumble into dusty ochre clay chunks on impact!
+        <div class="pills">
+          <span class="pill">Steel I-Beams &amp; Riveted Armor</span>
+          <span class="pill">Ricochet &amp; Projectile Shatter</span>
+          <span class="pill">Hay Embed &amp; Soft Drag</span>
+          <span class="pill">Continuous Adobe Stucco</span>
+        </div>
+      </div>
+    </article>
+
+    <article id="clip8" class="clip-card">
+      <div class="clip-head">
+        <h2>2. Destructible Stone Dam &amp; 2.5D Shallow-Water Flood</h2>
+        <span class="tag tag-new">NEW · Live Fluid Basin · Buoyancy</span>
+      </div>
+      <div class="video-box">
+        <video controls playsinline preload="metadata" poster="clip8_poster.jpg?v=4">
+          <source src="clip8_dam_water.mp4?v=4" type="video/mp4">
+        </video>
+      </div>
+      <div class="clip-body">
+        A localized <strong>2.5D pipe-model shallow-water reservoir</strong> held back by a real interlocking stone masonry dam. Blasting a breach opens the solid heightfield cells in real time — unleashing a foaming turquoise floodwave downstream that <strong>floats timber walkway planks &amp; beams</strong> while heavy stone sinks with splash puffs!
+        <div class="pills">
+          <span class="pill">Real-Time Dam Breach Coupling</span>
+          <span class="pill">Wood Floats · Stone Sinks</span>
+          <span class="pill">Independent Toggleable System</span>
+        </div>
+      </div>
+    </article>
 
     <article id="stress-test" class="clip-card">
       <div class="clip-head">
@@ -229,8 +295,8 @@
         <span class="tag tag-new">NEW · Light → Breach → Siege</span>
       </div>
       <div class="video-box">
-        <video controls playsinline preload="metadata" poster="clip5_poster.jpg?v=3">
-          <source src="clip5_impact_levels.mp4?v=3" type="video/mp4">
+        <video controls playsinline preload="metadata" poster="clip5_poster.jpg?v=4">
+          <source src="clip5_impact_levels.mp4?v=4" type="video/mp4">
         </video>
       </div>
       <div class="clip-body">
