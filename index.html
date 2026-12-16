@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Shatterwild v0.7 — TRUE 1:1 Scale Minas Tirith Tour &amp; Siege (840m × 1,066ft)</title>
+  <title>Shatterwild v1.2 — Engine Mechanics, Kinetic Gears &amp; Performance Showcase</title>
   <style>
     :root {
       --bg: #0c121c;
@@ -162,28 +162,188 @@
 <body>
   <div class="wrap">
     <header>
-      <div class="badge">v0.7 · TRUE 1:1 SCALE MINAS TIRITH (840m WIDE × 1,066 FT TALL) · 100% DESTRUCTIBLE</div>
-      <h1>Shatterwild — 1:1 Scale Minas Tirith: Grand Tour &amp; Pelennor Siege</h1>
+      <div class="badge">v1.2 · FULL-DESTRUCTIBILITY ENGINE · KINETIC GEARS · MULTI-BASIN WATER · 3D VOXEL TUNNELS · -45% DRAW CALLS</div>
+      <h1>Shatterwild v1.2 — Engine Mechanics &amp; Performance Showcase</h1>
       <p class="sub">
-        Rebuilt at <strong>canonical Tolkien 1:1 scale</strong> on 2.4 km × 2.4 km Mount Mindolluin &amp; Pelennor Fields: <strong>840 m outer diameter</strong>, <strong>28 m black Orthanc Tier 1 wall &amp; 44 m Great Gatehouse</strong>, <strong>7 densely packed concentric white-marble tiers</strong> (<strong>751 destructible structures, 52,043 physical primitives</strong> — townhouses, domed chapels, palazzos, and watch-spires!), the <strong>213 m (700 ft) sheer Great Ship's Prow</strong>, Courtyard of the Fountain, <strong>White Tree of Gondor</strong>, <strong>112 m White Tower of Ecthelion</strong> reaching <strong>325 m (1,066 ft)</strong>, colossal <strong>30 m GROND</strong>, and <strong>14 War Trebuchets + 4 Ballistas</strong> — running at <strong>150–500 FPS live</strong>!
+        Five brand-new 60 FPS clips demonstrating every core engine system added since v0.7 — <strong>Kinetic Power &amp; Spur Gear-Trains</strong> (torque ratios, belts, slider-crank rams, trip-hammers, mid-train destruction), <strong>Roaring 3-Fin Volumetric Fire &amp; Powder Kegs</strong>, <strong>Fast Multi-Basin Water &amp; 4-Corner Buoyant Rafts</strong>, <strong>Hierarchical Prefabs, Keystone Arches, Hinged Drawbridges &amp; 3D Voxel Rock Tunnels</strong>, and <strong>Monolith Toppling + Live A* Nav Breach Rerouting</strong> — alongside our measured <strong>Performance Sweep (-45% draw calls, +35 FPS in Mega Town)</strong>.
       </p>
       <div class="stats">
-        <div class="stat"><div class="val">840m × 325m</div><div class="lbl">1:1 Diameter × Peak (1,066 ft)</div></div>
-        <div class="stat"><div class="val">752 Structs</div><div class="lbl">52,043 Destructible Prims</div></div>
-        <div class="stat"><div class="val">150–500 FPS</div><div class="lbl">Live Render (RTX 3060 Ti)</div></div>
-        <div class="stat"><div class="val">14 Trebs + Grond</div><div class="lbl">1:1 Pelennor Siege Battle</div></div>
+        <div class="stat"><div class="val">288 FPS</div><div class="lbl">Mega Town (59.3k Prims)</div></div>
+        <div class="stat"><div class="val">-45% Draws</div><div class="lbl">697→381 / 934→515</div></div>
+        <div class="stat"><div class="val">298 FPS</div><div class="lbl">840 Live Jolt Bodies (3.36ms)</div></div>
+        <div class="stat"><div class="val">33 / 33</div><div class="lbl">Pure-C# Sim Tests Passing</div></div>
       </div>
     </header>
 
     <nav class="nav">
-      <a href="#clip11">1. 1:1 Minas Tirith Tour (New)</a>
-      <a href="#clip12">2. 1:1 Siege of Minas Tirith (New)</a>
-      <a href="#clip10">3. Trebuchet &amp; Ballista</a>
-      <a href="#clip9">4. Verlet Cloth &amp; Ropes</a>
-      <a href="#clip7">5. Materials &amp; Ricochet</a>
-      <a href="#clip8">6. Water Dam Flood</a>
+      <a href="#clip14">1. Kinetic Gears (New)</a>
+      <a href="#clip15">2. Fire &amp; Kegs (New)</a>
+      <a href="#clip16">3. Multi-Basin Water (New)</a>
+      <a href="#clip17">4. Prefabs &amp; Tunnels (New)</a>
+      <a href="#clip18">5. Topple &amp; Live Nav (New)</a>
+      <a href="#perf-sweep">Perf Sweep (-45% Draws)</a>
+      <a href="art-pass.html">Art Pass Before/After Stills</a>
+      <a href="#clip11">1:1 Minas Tirith</a>
+      <a href="#clip12">1:1 Siege</a>
       <a href="#stress-test">60 FPS Stress Limits</a>
     </nav>
+
+    <article id="clip14" class="clip-card">
+      <div class="clip-head">
+        <h2>1. Kinetic Power Network — Spur Cogs, Torque Ratios &amp; Motion Transformers</h2>
+        <span class="tag tag-new">v1.2 NEW · Windmill → Gears → Belt → Ram &amp; Trip-Hammer</span>
+      </div>
+      <div class="video-box">
+        <video controls playsinline preload="metadata" poster="clips/14_poster.jpg?v=12">
+          <source src="clips/14_kinetic_gear_foundry.mp4?v=12" type="video/mp4">
+        </video>
+      </div>
+      <div class="clip-body">
+        A full pure-C# <strong>kinetic power graph</strong>: wind torque drives a Windmill into an <strong>8T → 20T (2.5× torque reduction)</strong> spur cog mesh, across a <strong>leather belt drive</strong> and toggleable clutch into three real motion transformers — a <strong>Slider-Crank linear ram</strong>, a <strong>Cam Trip-Hammer</strong>, and an oscillating <strong>Crank-Hinge rocker</strong>. Cycling wind to <strong>Gale</strong> visibly accelerates the whole foundry; then blasting <strong>one middle cog</strong> out of the train cuts downstream power instantly while the windmill spins free!
+        <div class="pills">
+          <span class="pill">8T / 12T / 20T Gear Ratios</span>
+          <span class="pill">Exact Slider-Crank &amp; Cam Hammer</span>
+          <span class="pill">Gale Wind Coupling</span>
+          <span class="pill">Mid-Train Destruction Cuts Power</span>
+        </div>
+      </div>
+    </article>
+
+    <article id="clip15" class="clip-card">
+      <div class="clip-head">
+        <h2>2. Roaring 3-Fin Volumetric Fire, Gale Wind, Powder Kegs &amp; WaterOrb</h2>
+        <span class="tag tag-new">v1.2 NEW · Volumetric Flame Shader · Chain Explosions</span>
+      </div>
+      <div class="video-box">
+        <video controls playsinline preload="metadata" poster="clips/15_poster.jpg?v=12">
+          <source src="clips/15_roaring_fire_kegs_wind.mp4?v=12" type="video/mp4">
+        </video>
+      </div>
+      <div class="clip-body">
+        Dedicated <strong>512-instance sculpted 3-fin volumetric flame tongues</strong> with flickering dynamic firelights, glowing charred embers, and <strong>Gale-wind fire propagation</strong> across timber barns &amp; stalls. Radiant heat ignites nearby <strong>explosive Powder Kegs</strong> in a chain reaction — and launching <strong>Water Splash Orbs</strong> extinguishes blazing timber in thick clouds of white steam!
+        <div class="pills">
+          <span class="pill">3-Fin Sculpted Flame Shader</span>
+          <span class="pill">Dynamic Flickering Firelights</span>
+          <span class="pill">Chain-Reaction Powder Kegs</span>
+          <span class="pill">WaterOrb Steam Dousing</span>
+        </div>
+      </div>
+    </article>
+
+    <article id="clip16" class="clip-card">
+      <div class="clip-head">
+        <h2>3. Fast Multi-Basin Water, 4-Corner Buoyant Rafts &amp; Hydro Waterwheel</h2>
+        <span class="tag tag-new">v1.2 NEW · 2.2× Breach Flow · Dual Simultaneous Basins</span>
+      </div>
+      <div class="video-box">
+        <video controls playsinline preload="metadata" poster="clips/16_poster.jpg?v=12">
+          <source src="clips/16_multibasin_water_rafts_wheel.mp4?v=12" type="video/mp4">
+        </video>
+      </div>
+      <div class="clip-body">
+        <strong>Basin 1 (Reservoir Dam):</strong> 2.2× faster turbulent breach flow (interface-head Torricelli pressure &amp; 8 substeps) sweeps <strong>4-corner pontoon Timber Rafts</strong> and floating Powder Kegs downstream with real wave-slope pitch/roll and two-way radial splash waves.<br>
+        <strong>Basin 2 (Flowing River):</strong> A second completely independent shallow-water river channel runs simultaneously, driving a <strong>Hydro Waterwheel Mill</strong> &amp; <strong>2.5× speed-up wooden gear train</strong>!
+        <div class="pills">
+          <span class="pill">2 Simultaneous Water Basins</span>
+          <span class="pill">4-Corner Archimedes Rafts</span>
+          <span class="pill">Two-Way Radial Splashes</span>
+          <span class="pill">Hydro-Powered Gear Train</span>
+        </div>
+      </div>
+    </article>
+
+    <article id="clip17" class="clip-card">
+      <div class="clip-head">
+        <h2>4. Hierarchical Prefabs, Keystone Arch, Hinged Drawbridge &amp; 3D Voxel Tunnel</h2>
+        <span class="tag tag-new">v1.2 NEW · Composable Blueprints · True 3D Overhangs</span>
+      </div>
+      <div class="video-box">
+        <video controls playsinline preload="metadata" poster="clips/17_poster.jpg?v=12">
+          <source src="clips/17_prefabs_keystone_joints_tunnels.mp4?v=12" type="video/mp4">
+        </video>
+      </div>
+      <div class="clip-body">
+        Four core architectural &amp; world-building systems side by side: a <strong>Level-2 Composable Prefab Room</strong> (assembled from Level-1 walls/windows/doors/roofs, JSON save/loadable), a true compression <strong>Keystone Stone Arch</strong> that cascades down when <strong>only the center keystone</strong> is sniped, a <strong>Hinged Drawbridge Gate</strong> that slams flat when its iron latch releases, and a <strong>Localized 3D Voxel Tunnel Pocket</strong> with solid rock overhangs carved in real time by explosives!
+        <div class="pills">
+          <span class="pill">L0→L1→L2 Prefab Catalogue</span>
+          <span class="pill">Keystone Compression Vault</span>
+          <span class="pill">Hinged Drawbridge + Latch</span>
+          <span class="pill">Real-Time 3D Voxel Cave Carving</span>
+        </div>
+      </div>
+    </article>
+
+    <article id="clip18" class="clip-card">
+      <div class="clip-head">
+        <h2>5. Monolith Toppling, Arbitrary Beam Slicing &amp; Live Dynamic Nav/Hazard Grid</h2>
+        <span class="tag tag-new">v1.2 NEW · CoM Overturning · Live A* Breach Rerouting</span>
+      </div>
+      <div class="video-box">
+        <video controls playsinline preload="metadata" poster="clips/18_poster.jpg?v=12">
+          <source src="clips/18_monolith_topple_dynamic_nav.mp4?v=12" type="video/mp4">
+        </video>
+      </div>
+      <div class="clip-body">
+        Asymmetrically undercutting the right base of the Watchtower triggers <strong>structural stress creaks, load-bearing buckling, arbitrary-plane beam splitting (22 snapped beams)</strong>, and real-time <strong>collapse-risk hazard tagging</strong>. Beside it, the live <strong>Dynamic Structural Nav &amp; Hazard Grid</strong> (red blocked cells + bright green A* route) detours around the intact stone wall — then the instant a Rune Bomb blasts a wall breach, the <strong>green A* corridor snaps straight through the rubble</strong>!
+        <div class="pills">
+          <span class="pill">Arbitrary-Plane Beam Split</span>
+          <span class="pill">Stress Creaks &amp; Hazard Flags</span>
+          <span class="pill">Live A* Wall-Breach Reroute</span>
+          <span class="pill">CoM Monolith Topple Solver</span>
+        </div>
+      </div>
+    </article>
+
+    <article id="perf-sweep" class="clip-card">
+      <div class="clip-head">
+        <h2>v1.2 Performance Sweep — Measured Before vs. After (RTX 3060 Ti)</h2>
+        <span class="tag tag-new">Unlocked 1600×900 Forward+ · -45% Draw Calls · +35 FPS</span>
+      </div>
+      <div class="clip-body">
+        <p style="margin-bottom:10px;">Live unlocked <code>--live-bench</code> measurements before and after the v1.2 CPU/GPU/draw-call optimization sweep:</p>
+        <div style="overflow-x:auto; margin-bottom:14px;">
+          <table style="width:100%; border-collapse:collapse; font-size:12.5px; color:#d6e4f2;">
+            <thead>
+              <tr style="border-bottom:1px solid rgba(130,195,255,0.25); text-align:left; color:#5ec2ff;">
+                <th style="padding:6px 8px;">Benchmark Scenario</th>
+                <th style="padding:6px 8px;">Before (FPS / ms)</th>
+                <th style="padding:6px 8px;">After (FPS / ms)</th>
+                <th style="padding:6px 8px;">Draw Calls</th>
+                <th style="padding:6px 8px;">Key Gain</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr style="border-bottom:1px solid rgba(255,255,255,0.06);">
+                <td style="padding:6px 8px;"><strong>Village Idle</strong> (14k prims + Gears + 16k grass)</td>
+                <td style="padding:6px 8px;">290 FPS / 3.45 ms</td>
+                <td style="padding:6px 8px; color:#4ade80;"><strong>305+ FPS / 3.25 ms</strong></td>
+                <td style="padding:6px 8px; color:#4ade80;"><strong>697 → 381 (-45%)</strong></td>
+                <td style="padding:6px 8px;">Eliminated 17–68 ms nav spike</td>
+              </tr>
+              <tr style="border-bottom:1px solid rgba(255,255,255,0.06);">
+                <td style="padding:6px 8px;"><strong>Watchtower Collapse</strong> (840 live Jolt bodies)</td>
+                <td style="padding:6px 8px;">276.8 FPS / 3.61 ms (5.6ms max)</td>
+                <td style="padding:6px 8px; color:#4ade80;"><strong>297.9 FPS / 3.36 ms (4.2ms max)</strong></td>
+                <td style="padding:6px 8px; color:#4ade80;"><strong>688 → 375 (-45.5%)</strong></td>
+                <td style="padding:6px 8px;">-1.4 ms worst-frame spike</td>
+              </tr>
+              <tr>
+                <td style="padding:6px 8px;"><strong>Mega Town Flyover</strong> (59,274 prims, 122 structs)</td>
+                <td style="padding:6px 8px;">253.8 FPS / 3.94 ms</td>
+                <td style="padding:6px 8px; color:#4ade80;"><strong>288.3 FPS / 3.47 ms</strong></td>
+                <td style="padding:6px 8px; color:#4ade80;"><strong>934 → 515 (-44.9%)</strong></td>
+                <td style="padding:6px 8px;">+34.5 FPS (-0.47 ms/frame)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <strong>7 High-ROI Optimizations Applied:</strong><br>
+        • <strong>Lazy On-Demand Nav Grid:</strong> Rebuilds only on structural revision change when overlay/queries need it, sampling ground height once per structure &amp; skipping upper-story blocks above 2.25 m (eliminated <strong>17–68 ms</strong> periodic hitches).<br>
+        • <strong>Shadow Pass Slimming:</strong> Disabled redundant shadow-casting on flat Valley terrain chunks (<strong>-102k shadow tris/frame</strong>) &amp; switched Valley sun from 4-split to 2-split cascades (keeping 4-split + terrain shadows on Minas Tirith).<br>
+        • <strong>Persistent Shallow-Water Mesh:</strong> Reused a pre-allocated <code>ArrayMesh</code> + buffers at 30 Hz GPU upload (60 Hz physics sim), eliminating per-tick GC &amp; RID churn.<br>
+        • <strong>20 Hz LOD Scheduling + Idle VFX/Joint Skips:</strong> Throttled proximity LOD updates, hid empty VFX MultiMeshes when inactive, and skipped kinematic collider writes for resting joints.
+      </div>
+    </article>
 
     <article id="clip11" class="clip-card">
       <div class="clip-head">
