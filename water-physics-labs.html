@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Shatterwild — Water Physics Diagnostic Labs (Clips 22–25)</title>
+  <title>Shatterwild — Water Physics Diagnostic Labs (Clips 22–25 · Round 3)</title>
   <style>
     :root {
       --bg: #07111a;
@@ -41,7 +41,7 @@
       text-transform: uppercase;
     }
     h1 { margin: 10px 0 8px; font-size: clamp(1.55rem, 4vw, 2.35rem); line-height: 1.15; }
-    .sub { color: var(--muted); margin: 0 0 20px; max-width: 820px; font-size: 0.95rem; }
+    .sub { color: var(--muted); margin: 0 0 20px; max-width: 840px; font-size: 0.95rem; }
     .stats {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
@@ -97,9 +97,9 @@
       border: 1px solid var(--border);
       border-radius: 12px;
       overflow: hidden;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
     }
-    th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); }
+    th, td { padding: 10px 11px; text-align: left; border-bottom: 1px solid var(--border); }
     th { color: var(--accent); background: rgba(53, 214, 198, 0.08); }
     td { color: var(--muted); }
     td.num { font-weight: 700; color: #fff; white-space: nowrap; }
@@ -114,18 +114,19 @@
       <a href="index.html">← Main Shatterwild Showcase</a>
     </div>
 
-    <span class="badge">384×384 Arakawa C-Grid SWE · Blind CFD Audit</span>
+    <span class="badge">320×320 Arakawa C-Grid · Async GPU Readback · Blind CFD Round 3</span>
     <h1>Water Physics Diagnostic Labs (Clips 22–25)</h1>
     <p class="sub">
-      Four isolated hydrodynamics benchmarks running on a <code>384×384</code> (<code>10 cm/cell</code>, 147,456-cell)
-      Vulkan GPU Compute Arakawa C-Grid conservative shallow-water solver with live GPU→CPU state readback,
+      Four isolated hydrodynamics benchmarks running on a <code>320×320</code> (<code>12 cm/cell</code>, 102,400-cell)
+      Vulkan GPU Compute Arakawa C-Grid conservative shallow-water solver with MacCormack-sharpened RK2 advection,
+      zero-stall <code>TextureGetDataAsync</code> readback, and 4× faster analytical PBR water shader —
       graded strictly on <strong>pure fluid physics realism</strong> (aesthetics ignored) by a fresh blind CFD critic.
     </p>
 
     <div class="stats">
-      <div class="stat"><div class="val">384 × 384</div><div class="lbl">147,456 GPU cells (10cm/cell) · 8 substeps/frame</div></div>
-      <div class="stat"><div class="val">66–218 FPS</div><div class="lbl">Live RTX 3060 Ti (0.7ms CPU / 8.9–12.9ms GPU)</div></div>
-      <div class="stat"><div class="val good">5.5 → 6.2</div><div class="lbl">Blind CFD Physics Score (+0.7 in Round 2)</div></div>
+      <div class="stat"><div class="val">92–262 FPS</div><div class="lbl">Live RTX 3060 Ti (0.45ms CPU / 2.2–10.9ms GPU)</div></div>
+      <div class="stat"><div class="val good">5.5 → 7.1</div><div class="lbl">Blind CFD Physics Score (+1.6 across 3 rounds)</div></div>
+      <div class="stat"><div class="val">Zero-Stall</div><div class="lbl">Async <code>TextureGetDataAsync</code> + 208² surface mesh</div></div>
       <div class="stat"><div class="val">0 Inflow</div><div class="lbl">Bitwise exact mass conservation in Lab 4</div></div>
     </div>
 
@@ -133,41 +134,47 @@
       <thead>
         <tr>
           <th>Diagnostic Lab</th>
-          <th>Round 1 (Virtual Pipe)</th>
-          <th>Round 2 (Arakawa C-Grid)</th>
-          <th>Delta</th>
+          <th>R1 (Pipe)</th>
+          <th>R2 (C-Grid)</th>
+          <th>R3 (Low-Visc + Async)</th>
+          <th>Total Gain</th>
         </tr>
       </thead>
       <tbody>
         <tr>
           <td><strong>Lab 1 · Waves, Interference &amp; Beach Shoaling</strong></td>
-          <td class="num">4.2 / 10</td>
-          <td class="num">6.0 / 10</td>
-          <td class="delta">+1.8</td>
+          <td class="num">4.2</td>
+          <td class="num">6.0</td>
+          <td class="num">6.1 / 10</td>
+          <td class="delta">+1.9</td>
         </tr>
         <tr>
           <td><strong>Lab 2 · Hydraulic Flume, Piers &amp; Live Baffle</strong></td>
-          <td class="num">5.3 / 10</td>
-          <td class="num">5.8 / 10</td>
-          <td class="delta">+0.5</td>
+          <td class="num">5.3</td>
+          <td class="num">5.8</td>
+          <td class="num">7.2 / 10</td>
+          <td class="delta">+1.9</td>
         </tr>
         <tr>
           <td><strong>Lab 3 · 5-Material Archimedes Buoyancy &amp; Wave Surge</strong></td>
-          <td class="num">5.8 / 10</td>
-          <td class="num">6.3 / 10</td>
-          <td class="delta">+0.5</td>
+          <td class="num">5.8</td>
+          <td class="num">6.3</td>
+          <td class="num">7.3 / 10</td>
+          <td class="delta">+1.5</td>
         </tr>
         <tr>
           <td><strong>Lab 4 · Closed-Mass Dam Breach Hydrology</strong></td>
-          <td class="num">6.5 / 10</td>
-          <td class="num">6.9 / 10</td>
-          <td class="delta">+0.4</td>
+          <td class="num">6.5</td>
+          <td class="num">6.9</td>
+          <td class="num">7.6 / 10</td>
+          <td class="delta">+1.1</td>
         </tr>
         <tr>
           <td><strong>OVERALL PURE FLUID PHYSICS SCORE</strong></td>
-          <td class="num">5.5 / 10</td>
-          <td class="num">6.2 / 10</td>
-          <td class="delta">+0.7</td>
+          <td class="num">5.5</td>
+          <td class="num">6.2</td>
+          <td class="num">7.1 / 10</td>
+          <td class="delta">+1.6</td>
         </tr>
       </tbody>
     </table>
@@ -175,56 +182,56 @@
     <div class="lab-card">
       <div class="lab-head">
         <h2>Lab 1 (Clip 22) · Wave Propagation, Interference &amp; Dry-Slope Beach Shoaling</h2>
-        <span class="score-pill">Blind Physics: 6.0 / 10 (was 4.2)</span>
+        <span class="score-pill">Blind Physics: 6.1 / 10 · ~140 FPS</span>
       </div>
       <video controls playsinline preload="metadata" poster="clip22_poster.jpg">
         <source src="clip22_water_waves.mp4" type="video/mp4" />
       </video>
       <div class="lab-body">
-        <p><strong>Verified Physics:</strong> Isotropic radial shallow-water propagation (<i>c</i> = √(<i>gh</i>)), clean Neumann wall reflections, unmistakable dual-source constructive/destructive hyperbolic interference fringes, and plane-wave deceleration + wavelength compression + front steepening + dry-slope runup across the marked sandy ramp.</p>
-        <p><strong>Blind Critic Remaining Gaps:</strong> Drop waves still damp out in ~2–3s, Worthington jet needs a true slender 3D liquid column, and shallow-ramp waves steepen without true 3D overturning breakup.</p>
+        <p><strong>Verified Physics:</strong> Clean concentric gravity-wave propagation (<i>c</i> = √(<i>gh</i>)) persisting cleanly across multi-bounce specular wall reflections, textbook hyperbolic dual-source interference lattices, and progressive shoaling wave deceleration with trailing crest compression.</p>
+        <p><strong>Blind Critic Remaining Gaps:</strong> Worthington rebound jets read as narrow dotted particle columns rather than coherent fluid pinch-off, and shallow ramp waves need visible 3D overturning breaking + dry-slope swash/backwash.</p>
       </div>
     </div>
 
     <div class="lab-card">
       <div class="lab-head">
         <h2>Lab 2 (Clip 23) · Hydraulic Flume, Pier Bow Waves &amp; Live Baffle Insertion</h2>
-        <span class="score-pill">Blind Physics: 5.8 / 10 (was 5.3)</span>
+        <span class="score-pill">Blind Physics: 7.2 / 10 (+1.4!) · ~143 FPS</span>
       </div>
       <video controls playsinline preload="metadata" poster="clip23_poster.jpg">
         <source src="clip23_water_flume.mp4" type="video/mp4" />
       </video>
       <div class="lab-body">
-        <p><strong>Verified Physics:</strong> Pier bow-wave stagnation pileup &amp; V-shaped oblique standing wakes; live baffle drop launches a crisp upstream-propagating reflected bore, real continuity-driven backwater rise visibly submerging both piers, watertight containment, high-speed left constriction jet, and clear lee shadow.</p>
-        <p><strong>Blind Critic Remaining Gaps:</strong> Horizontal viscosity still suppresses alternating von Kármán vortex roll-up behind piers and Kelvin-Helmholtz recirculation eddies in the baffle lee cavity.</p>
+        <p><strong>Verified Physics:</strong> Supercritical chute acceleration &amp; hydraulic jump, crisp cylindrical pier bow waves and Venturi gap flow, plus live baffle insertion launching an upstream reflected bore and genuine subcritical M1 backwater rise that physically pushes the hydraulic jump upstream while submerging &amp; weakening the right pier's bow wave.</p>
+        <p><strong>Blind Critic Remaining Gaps:</strong> Periodic alternating von Kármán vortex streets behind the piers and vigorous Kelvin-Helmholtz rollup along the baffle shear layer still need lower horizontal advection diffusion.</p>
       </div>
     </div>
 
     <div class="lab-card">
       <div class="lab-head">
-        <h2>Lab 3 (Clip 24) · 5-Material Archimedes Buoyancy &amp; Reflecting Wave Surge</h2>
-        <span class="score-pill">Blind Physics: 6.3 / 10 (was 5.8)</span>
+        <h2>Lab 3 (Clip 24) · 5-Material Archimedes Buoyancy, Pitching &amp; Head-On Wave Collision</h2>
+        <span class="score-pill">Blind Physics: 7.3 / 10 (+1.0!) · 120–262 FPS</span>
       </div>
       <video controls playsinline preload="metadata" poster="clip24_poster.jpg">
         <source src="clip24_water_buoyancy.mp4" type="video/mp4" />
       </video>
       <div class="lab-body">
-        <p><strong>Verified Physics:</strong> Exact 5-material equilibrium drafts (Bamboo 320, Timber 620, Ice 917, Stone 2400, Lead 11340 kg/m³), genuine hydrostatic metacentric edge-tipping of Timber (<i>s</i> = 0.62 ⇒ <i>GM</i> &lt; 0), faster Lead-vs-Stone sinking, steep cross-tank wave reflecting cleanly off the right wall, and horizontal drift reversal ordered by inertia.</p>
-        <p><strong>Blind Critic Remaining Gaps:</strong> Shallow-draft Bamboo stays too upright on steep wave faces, vertical heave damps too quickly, and entry splashes/2-way wakes need stronger mass-scaled 3D displacement.</p>
+        <p><strong>Verified Physics:</strong> Exact 5-material Archimedes equilibrium drafts (Bamboo 320, Timber 620, Ice 917, Stone 2400, Lead 11340 kg/m³), faster Lead-vs-Stone sinking with rising submerged bubbles, multi-cycle heave inertia, true 4-corner wave-slope pitching (~35° on both leading &amp; trailing wave slopes!), right-wall clapotis amplification, visible additive wave-wave superposition on head-on collision (00:12), and reflected drift reversal.</p>
+        <p><strong>Blind Critic Remaining Gaps:</strong> Head-on collision of steep opposing waves still behaves too linearly (passes through with painted foam instead of erupting a violent 3D clapotis breaking plume + heavy energy loss), and Lead's Worthington jet reads as a dotted vertical emitter.</p>
       </div>
     </div>
 
     <div class="lab-card">
       <div class="lab-head">
         <h2>Lab 4 (Clip 25) · Closed-Mass Dam Breach Hydrology (Zero Artificial Inflow)</h2>
-        <span class="score-pill">Blind Physics: 6.9 / 10 (was 6.5)</span>
+        <span class="score-pill">Blind Physics: 7.6 / 10 (+0.7!) · 92–111 FPS</span>
       </div>
       <video controls playsinline preload="metadata" poster="clip25_poster.jpg">
         <source src="clip25_water_dam_breach.mp4" type="video/mp4" />
       </video>
       <div class="lab-body">
-        <p><strong>Verified Physics:</strong> Strict zero-leakage pre-breach equilibrium, proportional closed-mass reservoir drawdown matching final floodplain depth, smooth curved Ritter-scale asymmetric bore (zero stair-stepping!), clean pier splitting &amp; rejoining, and exact dry-to-wet sequential pickup of all 5 timber logs.</p>
-        <p><strong>Blind Critic Remaining Gaps:</strong> Heightfield cascades cling to the breach sill instead of detaching as parabolic 3D waterfalls, piers lack violent vertical <i>v</i>²/2<i>g</i> stagnation jets, and post-breach canyon seiche damps too quickly.</p>
+        <p><strong>Verified Physics:</strong> Watertight pre-breach equilibrium, proportional closed-mass reservoir drawdown matching final floodplain depth, smooth curved asymmetric dam-break bore, clear vertical stagnation runup collars on both piers, horizontal concrete masonry blowout contrasting with floating wood, sequential dry-to-wet log pickup, and a rebounding canyon seiche.</p>
+        <p><strong>Blind Critic Remaining Gaps:</strong> 2.5D heightfield stretches over the breach cliff instead of detaching as a free-falling 3D parabolic nappe with an air cavity underneath, and submerged masonry rubble needs stronger 2-way boulder wake obstruction.</p>
       </div>
     </div>
   </div>
