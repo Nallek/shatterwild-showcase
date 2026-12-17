@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shatterwild — Hyper-Realistic Vulkan GPU Water Demo & Research</title>
+  <style>
+    :root {
+      --bg: #07111a;
+      --panel: #0d1d2b;
+      --border: #1b364d;
+      --accent: #35d6c6;
+      --accent2: #5aa9ff;
+      --text: #e6f2fa;
+      --muted: #93b1c6;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: radial-gradient(circle at top, #10293d 0%, var(--bg) 60%);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 24px 18px 64px; }
+    header { margin-bottom: 22px; }
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(53, 214, 198, 0.14);
+      border: 1px solid rgba(53, 214, 198, 0.45);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    h1 { margin: 10px 0 8px; font-size: clamp(1.6rem, 3.6vw, 2.5rem); line-height: 1.15; }
+    .sub { color: var(--muted); margin: 0; max-width: 780px; }
+    .video-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.48);
+      margin-bottom: 24px;
+    }
+    video { width: 100%; display: block; background: #000; aspect-ratio: 16/9; }
+    .video-caption {
+      padding: 14px 18px;
+      font-size: 0.92rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      justify-content: space-between;
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+    .stat {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .stat .val { font-size: 1.35rem; font-weight: 800; color: var(--accent); }
+    .stat .lbl { font-size: 0.82rem; color: var(--muted); margin-top: 2px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+    }
+    h2 { margin: 28px 0 10px; font-size: 1.3rem; color: #fff; }
+    h3 { margin: 0 0 8px; font-size: 1.02rem; color: var(--accent2); }
+    p { margin: 0 0 10px; color: var(--muted); font-size: 0.94rem; }
+    ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 0.92rem; }
+    li { margin-bottom: 6px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      font-size: 0.9rem;
+    }
+    th, td { padding: 11px 13px; text-align: left; border-bottom: 1px solid var(--border); }
+    th { color: var(--accent); background: rgba(53, 214, 198, 0.07); }
+    td { color: var(--muted); }
+    .nav { margin-bottom: 16px; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code { color: #d5f4ff; background: rgba(255,255,255,0.06); padding: 1px 5px; border-radius: 4px; font-size: 0.88em; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="nav"><a href="index.html">← Back to Shatterwild Showcase</a></div>
+    <header>
+      <span class="badge">Vulkan Compute · Godot 4.7 Forward+</span>
+      <h1>Hyper-Realistic GPU Water Simulation</h1>
+      <p class="sub">
+        256×256 Vulkan <code>RenderingDevice</code> flux-limited fluid solver with Vorticity Confinement,
+        Beer-Lambert volumetric absorption, RGB chromatic Snell refraction, 3D world-space caustics,
+        flow-map RNM capillary normals, backlit SSS, SSR, and Ihmsen 3-phase whitewater.
+      </p>
+    </header>
+
+    <div class="video-card">
+      <video controls playsinline preload="metadata" poster="clip21_poster.jpg">
+        <source src="clip21_hyper_water.mp4" type="video/mp4" />
+      </video>
+      <div class="video-caption">
+        <span><strong>00:00–00:05</strong> Beer-Lambert & 3D Caustics · <strong>00:05–00:10</strong> Waterfall & Pier Wakes · <strong>00:10–00:15</strong> Boulder Plunges · <strong>00:15–00:22</strong> Live Masonry Dam Breach</span>
+        <span>Recorded 60fps · Live RTX 3060 Ti</span>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><div class="val">256 × 256</div><div class="lbl">65,536 GPU cells (0.15m/cell, 32× finer than old grid)</div></div>
+      <div class="stat"><div class="val">100–214 FPS</div><div class="lbl">Live real-time performance (0.5ms CPU / 4.7–9.7ms GPU)</div></div>
+      <div class="stat"><div class="val">6 Substeps</div><div class="lbl">Flux + Integrate + Advect compute passes per frame</div></div>
+      <div class="stat"><div class="val">Zero-Copy</div><div class="lbl">RGBA32F <code>Texture2DRD</code> directly bound to PBR shader</div></div>
+    </div>
+
+    <h2>Cutting-Edge Fluid Dynamics Research (2024–2026)</h2>
+    <table>
+      <thead>
+        <tr><th>Method</th><th>Core Mechanism</th><th>Best Role in Games</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Flux-Limited SWE + Vorticity Confinement</strong></td>
+          <td>Positivity-preserving Kurganov-Tadmor / virtual-pipe fluxes + Semi-Lagrangian momentum advection + curl confinement</td>
+          <td>Large basins, rivers, dam breaches, live terrain &amp; obstacle coupling at &lt;0.5ms on GPU</td>
+        </tr>
+        <tr>
+          <td><strong>MLS-MPM / PB-MPM</strong> (SIGGRAPH 2024/2025)</td>
+          <td>Hybrid particle-grid P2G (<code>atomicAdd</code>) → grid pressure → G2P affine velocity; 100k–300k particles on Vulkan/WebGPU</td>
+          <td>Localized 3D splashing, breaking wave curls, multi-phase mud/sand/fluid volumes</td>
+        </tr>
+        <tr>
+          <td><strong>CO-FLIP &amp; Leapfrog Flow Maps</strong> (SIGGRAPH 2024/2025)</td>
+          <td>Structure-preserving Hamiltonian &amp; impulse flow-map advection with GPU AMGPCG</td>
+          <td>Energy- and vortex-preserving turbulent eddies without numerical viscosity</td>
+        </tr>
+        <tr>
+          <td><strong>Ihmsen Unified Whitewater</strong></td>
+          <td>3-phase secondary Lagrangian particles (Airborne Spray, Surface Foam, Submerged Bubbles) seeded by crest, convergence &amp; vorticity</td>
+          <td>High-frequency whitewater mist, splash crowns, and buoyant plunge-pool bubble plumes</td>
+        </tr>
+        <tr>
+          <td><strong>Screen-Space Fluid Rendering (SSFR)</strong></td>
+          <td>Narrow-Range depth smoothing (Truong &amp; Yuksel) + thickness buffer + Beer-Lambert refraction</td>
+          <td>Continuous glossy liquid skins over 3D particle clouds without Marching Cubes cost</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>Optical Hyper-Realism Pipeline Built in Shatterwild</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>1. Beer-Lambert Absorption &amp; Chromatic Refraction</h3>
+        <ul>
+          <li>True hardware depth optical thickness drives exponential RGB extinction (<code>exp(-d * vec3(0.76, 0.23, 0.088))</code>).</li>
+          <li>Snell refraction samples R, G, and B at offset IORs (1.330 / 1.333 / 1.337) with foreground depth rejection so protruding rocks never bleed halos.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>2. 3D World-Space Refracted Caustics</h3>
+        <ul>
+          <li>Reconstructs submerged 3D riverbed &amp; boulder coordinates from the refracted depth buffer.</li>
+          <li>Projects dual counter-drifting ridged Voronoi light webs along the refracted sun vector with RGB spectral edge dispersion.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>3. Flow-Map RNM Normals, SSS &amp; SSR</h3>
+        <ul>
+          <li>Dual-phase flow-map capillary ripples advect along the live GPU velocity field <code>(u, v)</code> without stretching, blended via Reoriented Normal Mapping.</li>
+          <li>Backlit wave crests scatter luminous turquoise SSS while grazing angles reflect sky, cliffs, and masonry via Schlick Fresnel (<code>F0 = 0.02</code>) + Forward+ SSR.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>4. Live Destructible Dam &amp; 3-Phase Whitewater</h3>
+        <ul>
+          <li>Destructible Jolt masonry bricks rasterize directly into the GPU <code>ObstacleTex</code>; blasting the dam instantly releases the upper reservoir.</li>
+          <li>Coupled 3-phase whitewater emits velocity-stretched 3D splash droplets, sunlit mist, and submerged buoyant bubbles alongside horizontal buoyant timber logs.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
