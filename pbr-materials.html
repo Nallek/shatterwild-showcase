@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shatterwild — Hyper-Realistic Forward+ PBR Material Overhaul</title>
+<style>
+  :root {
+    --bg: #0c1017;
+    --surface: #141a24;
+    --surface-2: #1c2533;
+    --border: rgba(255,255,255,0.09);
+    --text: #eef2f7;
+    --muted: #98a6b8;
+    --accent: #38bdf8;
+    --gold: #f59e0b;
+    --green: #34d399;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 20px 16px 64px; }
+  nav {
+    display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+    padding-bottom: 18px; margin-bottom: 24px; border-bottom: 1px solid var(--border);
+  }
+  .brand { font-weight: 800; font-size: 1.1rem; letter-spacing: 0.04em; color: #fff; text-decoration: none; }
+  .nav-links { display: flex; flex-wrap: wrap; gap: 8px; }
+  .nav-links a {
+    color: var(--muted); text-decoration: none; font-size: 0.86rem; padding: 6px 12px;
+    border-radius: 999px; background: var(--surface); border: 1px solid var(--border);
+  }
+  .nav-links a:hover, .nav-links a.active { color: #fff; border-color: var(--accent); background: rgba(56,189,248,0.14); }
+  .hero {
+    background: linear-gradient(135deg, rgba(56,189,248,0.12), rgba(245,158,11,0.08));
+    border: 1px solid var(--border); border-radius: 18px; padding: 26px 22px; margin-bottom: 28px;
+  }
+  .badge {
+    display: inline-block; font-size: 0.74rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 4px 10px; border-radius: 999px; background: rgba(52,211,153,0.16); color: var(--green); margin-bottom: 10px;
+  }
+  h1 { font-size: clamp(1.55rem, 3.6vw, 2.35rem); line-height: 1.18; margin-bottom: 10px; }
+  .hero p { color: var(--muted); max-width: 78ch; font-size: 0.98rem; }
+  .pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .pill {
+    font-size: 0.8rem; padding: 5px 11px; border-radius: 10px;
+    background: rgba(12,16,23,0.72); border: 1px solid var(--border); color: #d6e0ec;
+  }
+  .section-head {
+    display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+    gap: 10px; margin: 34px 0 16px;
+  }
+  .section-head h2 { font-size: 1.3rem; }
+  .section-head .sub { color: var(--muted); font-size: 0.88rem; }
+  .view-toggle { display: inline-flex; gap: 6px; background: var(--surface); padding: 4px; border-radius: 10px; border: 1px solid var(--border); }
+  .view-toggle button {
+    border: none; background: transparent; color: var(--muted); padding: 6px 12px;
+    border-radius: 7px; cursor: pointer; font-size: 0.82rem; font-weight: 600;
+  }
+  .view-toggle button.active { background: var(--accent); color: #081018; }
+  .video-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+  .card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+    overflow: hidden; margin-bottom: 22px;
+  }
+  .card-header {
+    padding: 14px 18px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 8px; border-bottom: 1px solid var(--border);
+  }
+  .card-title { font-weight: 700; font-size: 1.02rem; }
+  .card-tag { font-size: 0.78rem; color: var(--accent); font-weight: 600; }
+  .card-body { padding: 14px 18px 18px; }
+  .card-desc { color: var(--muted); font-size: 0.88rem; margin-top: 10px; }
+  video { width: 100%; display: block; background: #000; border-radius: 10px; aspect-ratio: 16/9; }
+
+  /* Interactive Before/After Slider */
+  .ba-slider {
+    position: relative; width: 100%; aspect-ratio: 16/9; overflow: hidden;
+    border-radius: 12px; user-select: none; touch-action: pan-y; cursor: ew-resize; background: #000;
+  }
+  .ba-slider img {
+    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; display: block;
+  }
+  .ba-before-wrap {
+    position: absolute; inset: 0; width: 50%; overflow: hidden;
+  }
+  .ba-before-wrap img {
+    width: 100%; max-width: none;
+  }
+  .ba-divider {
+    position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; background: #fff;
+    box-shadow: 0 0 12px rgba(0,0,0,0.85); pointer-events: none;
+  }
+  .ba-handle {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    width: 38px; height: 38px; border-radius: 50%; background: rgba(12,16,23,0.88);
+    border: 2px solid #fff; color: #fff; display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 800; box-shadow: 0 4px 16px rgba(0,0,0,0.6); pointer-events: none;
+  }
+  .ba-label {
+    position: absolute; top: 10px; padding: 4px 10px; border-radius: 999px; font-size: 0.74rem;
+    font-weight: 700; letter-spacing: 0.04em; background: rgba(8,12,18,0.76); backdrop-filter: blur(6px);
+    border: 1px solid rgba(255,255,255,0.16); pointer-events: none;
+  }
+  .ba-label.left { left: 10px; color: #fbbf24; }
+  .ba-label.right { right: 10px; color: var(--green); }
+
+  /* Side-by-side mode */
+  .side-grid { display: none; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .side-grid figure { position: relative; border-radius: 10px; overflow: hidden; border: 1px solid var(--border); }
+  .side-grid img { width: 100%; display: block; aspect-ratio: 16/9; object-fit: cover; }
+  .side-grid figcaption {
+    position: absolute; bottom: 8px; left: 8px; padding: 3px 9px; border-radius: 999px;
+    font-size: 0.72rem; font-weight: 700; background: rgba(8,12,18,0.8);
+  }
+  body.mode-side .ba-slider { display: none; }
+  body.mode-side .side-grid { display: grid; }
+  @media (max-width: 700px) {
+    body.mode-side .side-grid { grid-template-columns: 1fr; }
+  }
+
+  .bonus-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+  .bonus-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+  .bonus-card img { width: 100%; display: block; aspect-ratio: 16/9; object-fit: cover; }
+  .bonus-card .cap { padding: 12px 14px; font-size: 0.86rem; color: var(--muted); }
+  .bonus-card .cap strong { color: #fff; display: block; margin-bottom: 3px; }
+
+  .spec-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin-top: 12px; }
+  .spec {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px;
+  }
+  .spec h3 { font-size: 0.92rem; color: #fff; margin-bottom: 6px; }
+  .spec p { font-size: 0.83rem; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <a class="brand" href="index.html">SHATTERWILD ENGINE</a>
+    <div class="nav-links">
+      <a href="index.html">Full Showcase</a>
+      <a href="water-physics-labs.html">Hyper-Water Labs</a>
+      <a href="water-compare.html">Water Iterations</a>
+      <a class="active" href="pbr-materials.html">Hyper-Real PBR</a>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <span class="badge">Visual Pipeline Upgrade • Forward+ GGX PBR</span>
+    <h1>Hyper-Realistic PBR Overhaul Across All 22 Materials</h1>
+    <p>
+      Every non-water material in Shatterwild — carved stone, aged oak, kiln terracotta, forged steel, brushed copper, glacial ice, volcanic obsidian, reinforced concrete, woven linen, foliage, alpine terrain, sky clouds, shallow water, and fire/smoke — has been upgraded from stylized cel-shading to unified, physically-based Forward+ GGX PBR matched to our Vulkan GPU Hyper-Water system.
+    </p>
+    <div class="pills">
+      <span class="pill">512×512 Parallel Albedo + Normal + ORM Maps (~110 ms boot)</span>
+      <span class="pill">Burley Diffuse + Schlick-GGX Specular + Sky IBL</span>
+      <span class="pill">Crisp Flat-Faceted Steel &amp; Dressed Masonry</span>
+      <span class="pill">Blackbody Fire + Volumetric Smoke</span>
+      <span class="pill">Stratified Alpine Granite Mountains</span>
+      <span class="pill">Seamless 512² Perlin-Worley Sky Clouds</span>
+    </div>
+  </section>
+
+  <div class="section-head">
+    <h2>Live 60 FPS Hyper-Realism Clips</h2>
+    <span class="sub">Real-time Vulkan Forward+ captures on RTX 3060 Ti</span>
+  </div>
+
+  <div class="video-grid">
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">Full World PBR Showcase Reel</span>
+        <span class="card-tag">1280×720 • 60 FPS</span>
+      </div>
+      <div class="card-body">
+        <video controls playsinline preload="metadata" poster="pbr/pbr_world_poster.jpg">
+          <source src="pbr/pbr_world_reel.mp4" type="video/mp4">
+        </video>
+        <p class="card-desc">
+          Sweeping tour across the PBR village, watchtower masonry, adobe &amp; forged-steel structures, siege engines, dam breach with optical PBR water, burning timber with blackbody fire, and 1:1 Minas Tirith against snow-capped Mount Mindolluin.
+        </p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">Exotic Materials PBR Physics Lab</span>
+        <span class="card-tag">Copper • Pitch • Glacial Ice • Rubber • Concrete</span>
+      </div>
+      <div class="card-body">
+        <video controls playsinline preload="metadata" poster="pbr/pbr_materials_poster.jpg">
+          <source src="pbr/pbr_exotic_materials.mp4" type="video/mp4">
+        </video>
+        <p class="card-desc">
+          Brushed copper conducting blackbody red-orange heat into glossy pitch tar, translucent fractured glacial ice with clearcoat melt film next to vulcanized rubber tread and cast concrete.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-head">
+    <div>
+      <h2>Stylized Cel-Shaded → Hyper-Realistic PBR</h2>
+      <span class="sub">Drag the handle left/right (or switch to side-by-side) across identical camera angles</span>
+    </div>
+    <div class="view-toggle">
+      <button id="btnSlider" class="active" onclick="setMode('slider')">Drag Slider</button>
+      <button id="btnSide" onclick="setMode('side')">Side-by-Side</button>
+    </div>
+  </div>
+
+  <div id="comparisons"></div>
+
+  <div class="section-head">
+    <h2>Additional PBR Close-Up Audits</h2>
+    <span class="sub">Dressed limestone masonry, kiln roof tiles, woven banners &amp; multi-bough canopies</span>
+  </div>
+
+  <div class="bonus-grid">
+    <div class="bonus-card">
+      <img src="pbr/07_watchtower_pbr.jpg" alt="Watchtower PBR Close-up" loading="lazy">
+      <div class="cap">
+        <strong>Watchtower Masonry &amp; Gravel Track</strong>
+        Deep mortar crevice AO, rising soil dampness, chiseled chamfer catchlights, and compacted sandy-gravel country road.
+      </div>
+    </div>
+    <div class="bonus-card">
+      <img src="pbr/08_banners_pbr.jpg" alt="Banners and Trees PBR" loading="lazy">
+      <div class="cap">
+        <strong>Woven Linen Banners &amp; Botanical Trees</strong>
+        Alias-free slubbed linen with metallic gold embroidery trim, 13-lobe organic canopies with 3D analytical leaf normals, and backlit meadow grass.
+      </div>
+    </div>
+  </div>
+
+  <div class="section-head">
+    <h2>What Changed Under the Hood</h2>
+    <span class="sub">All upgrades preserve 100% live Jolt destructibility &amp; high real-time FPS</span>
+  </div>
+
+  <div class="spec-grid">
+    <div class="spec">
+      <h3>512×512 PBR ORM Texture Sets</h3>
+      <p>Replaced 256px painterly maps with multi-threaded <code>Parallel.For</code> 512px Albedo + Normal + ORM (Ambient Occlusion, Physical Roughness, Micro-Height) across all 8 texture families.</p>
+    </div>
+    <div class="spec">
+      <h3>Energy-Conserving GGX &amp; Sky IBL</h3>
+      <p>Switched all primitive, terrain, grass, cloth, water, and HLOD shaders from toon steps to Burley diffuse + Schlick-GGX specular with real-time Sky IBL, Clearcoat, and Backlight SSS.</p>
+    </div>
+    <div class="spec">
+      <h3>Crisp Flat-Face Metal &amp; Masonry</h3>
+      <p>Fixed beveled block normals so forged iron plates and dressed limestone have true planar faces with subtle edge bevel catchlights—completely eliminating pillowy chrome reflections.</p>
+    </div>
+    <div class="spec">
+      <h3>Blackbody Fire &amp; Volumetric Smoke</h3>
+      <p>Replaced cel-cutout fire and opaque smoke puffs with additive Planck blackbody fire tongues and softly feathered, fire-underlit turbulent smoke plumes.</p>
+    </div>
+    <div class="spec">
+      <h3>Stratified Alpine Cliffs &amp; Optical Water</h3>
+      <p>Upgraded Mount Mindolluin to seamless 3D stratified granite + snow ridges and brought legacy village dam water onto Beer-Lambert depth absorption + capillary wave normals.</p>
+    </div>
+    <div class="spec">
+      <h3>Seamless Perlin-Worley Sky &amp; Meadow</h3>
+      <p>Baked a hardware-filtered 512² seamless cloud texture for crease-free cirrus/cumulus skies, plus 26,000 slender 7-blade grass tufts color-matched seamlessly to the meadow.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+const pairs = [
+  {
+    title: "01 · Materials Trio — Adobe, Market Stall & Iron Forge",
+    tag: "Forged Steel • Reflective Glass • Sun-Baked Adobe • Gravel Road",
+    before: "art-pass/04_materials_after.jpg",
+    after: "pbr/04_materials_pbr.jpg",
+    desc: "Compare the old stylized steel shed and flat dirt with the new flat-faceted dark wrought iron plates, I-beams, sky-reflective mullioned glass, sun-baked adobe, and compacted gravel track."
+  },
+  {
+    title: "02 · Burning Timber Cottage & Roaring Fire VFX",
+    tag: "Blackbody Flames • Volumetric Smoke • Incandescent Embers",
+    before: "art-pass/02_fire_after.jpg",
+    after: "pbr/02_fire_pbr.jpg",
+    desc: "Cartoon cel-cutout flames and solid smoke balls replaced with turbulent additive blackbody fire tongues, glowing charred oak cracks, and softly feathered smoke lit orange from below."
+  },
+  {
+    title: "03 · Dam Breach & Optical PBR Water Cohesion",
+    tag: "Beer-Lambert Depth • Capillary Ripples • Sky Reflections",
+    before: "art-pass/05_dam_after.jpg",
+    after: "pbr/05_dam_pbr.jpg",
+    desc: "Legacy village reservoir water brought visually in line with our Vulkan GPU Hyper-Water: realistic Fresnel sky reflection, wind capillary normals, and delicate lacy breach foam."
+  },
+  {
+    title: "04 · Siege Engines — Trebuchet & Torsion Scorpion",
+    tag: "Oiled Oak Timber • Wrought-Iron Axles • Quarried Limestone",
+    before: "art-pass/03_siege_after.jpg",
+    after: "pbr/03_siege_pbr.jpg",
+    desc: "Rich natural wood grain, matte forged iron brackets and spoked wheels, quarried limestone ammunition, and slender backlit meadow grass hugging the curving gravel road."
+  },
+  {
+    title: "05 · Village Overview & Atmospheric Sky",
+    tag: "Rayleigh/Mie Sky • Perlin-Worley Clouds • Organic Canopies",
+    before: "art-pass/01_village_after.jpg",
+    after: "pbr/01_village_pbr.jpg",
+    desc: "Full village scene unified under physically-calibrated afternoon sunlight, AgX filmic tonemapping, deep SSAO contact shadows, 13-lobe oak canopies, and seamless atmospheric clouds."
+  },
+  {
+    title: "06 · 1:1 Minas Tirith & Snow-Capped Mount Mindolluin",
+    tag: "3D Stratified Alpine Granite • Aerial Perspective • Kilometre Scale",
+    before: "art-pass/06_minas_after.jpg",
+    after: "pbr/06_minas_pbr.jpg",
+    desc: "Mount Mindolluin upgraded from tiled painted cliffs to seamless multi-octave 3D stratified alpine granite with snow-dusted ridges framing 1:1 destructible Minas Tirith."
+  }
+];
+
+const container = document.getElementById('comparisons');
+pairs.forEach((p, idx) => {
+  const card = document.createElement('div');
+  card.className = 'card';
+  card.innerHTML = `
+    <div class="card-header">
+      <span class="card-title">${p.title}</span>
+      <span class="card-tag">${p.tag}</span>
+    </div>
+    <div class="card-body">
+      <div class="ba-slider" data-slider="${idx}">
+        <img src="${p.after}" alt="${p.title} — Hyper-Realistic PBR" loading="lazy">
+        <div class="ba-before-wrap">
+          <img src="${p.before}" alt="${p.title} — Stylized Before" loading="lazy">
+        </div>
+        <div class="ba-divider"></div>
+        <div class="ba-handle">◄►</div>
+        <span class="ba-label left">BEFORE · Stylized Cel</span>
+        <span class="ba-label right">AFTER · Hyper-Real PBR</span>
+      </div>
+      <div class="side-grid">
+        <figure>
+          <img src="${p.before}" alt="Before" loading="lazy">
+          <figcaption style="color:#fbbf24">BEFORE · Stylized Cel</figcaption>
+        </figure>
+        <figure>
+          <img src="${p.after}" alt="After" loading="lazy">
+          <figcaption style="color:#34d399">AFTER · Hyper-Real PBR</figcaption>
+        </figure>
+      </div>
+      <p class="card-desc">${p.desc}</p>
+    </div>
+  `;
+  container.appendChild(card);
+});
+
+function initSliders() {
+  document.querySelectorAll('.ba-slider').forEach(slider => {
+    const beforeWrap = slider.querySelector('.ba-before-wrap');
+    const beforeImg = beforeWrap.querySelector('img');
+    const divider = slider.querySelector('.ba-divider');
+    const handle = slider.querySelector('.ba-handle');
+    let pct = 50;
+
+    function syncWidth() {
+      beforeImg.style.width = slider.clientWidth + 'px';
+    }
+    function setPos(p) {
+      pct = Math.max(0, Math.min(100, p));
+      beforeWrap.style.width = pct + '%';
+      divider.style.left = pct + '%';
+      handle.style.left = pct + '%';
+    }
+    function fromClientX(cx) {
+      const rect = slider.getBoundingClientRect();
+      setPos(((cx - rect.left) / rect.width) * 100);
+    }
+
+    syncWidth();
+    window.addEventListener('resize', syncWidth);
+
+    let dragging = false;
+    slider.addEventListener('pointerdown', e => {
+      dragging = true;
+      slider.setPointerCapture(e.pointerId);
+      fromClientX(e.clientX);
+    });
+    slider.addEventListener('pointermove', e => {
+      if (dragging) fromClientX(e.clientX);
+    });
+    slider.addEventListener('pointerup', () => dragging = false);
+    slider.addEventListener('pointercancel', () => dragging = false);
+  });
+}
+
+function setMode(mode) {
+  document.body.classList.toggle('mode-side', mode === 'side');
+  document.getElementById('btnSlider').classList.toggle('active', mode === 'slider');
+  document.getElementById('btnSide').classList.toggle('active', mode === 'side');
+}
+
+initSliders();
+</script>
+</body>
+</html>
